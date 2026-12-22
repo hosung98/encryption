@@ -89,9 +89,9 @@ public class CryptoDemoController {
     }
 
     @Tag(name = TAG_RSA)
-    @Operation(summary = "② 전자서명 (개인키)", description = "결과 signature 를 복사해 /rsa/verify 에 넣어 보자.")
+    @Operation(summary = "② 전자서명 (개인키)", description = "결과 signature 를 복사해 /rsa/verify 에 넣어 보자. (따옴표 \" 는 빼고 값만, text 는 서명할 때와 똑같이)")
     @PostMapping("/rsa/sign")
-    public Map<String, String> sign(@RequestBody TextRequest req) {
+    public Map<String, String> sign(@RequestBody SignRequest req) {
         return Map.of("signature", rsa.sign(req.text(), keys.rsaKeyPair().getPrivate()));
     }
 
@@ -189,6 +189,9 @@ public class CryptoDemoController {
     }
 
     public record TextRequest(@Schema(example = "주민번호 900101-1234567") String text) {
+    }
+
+    public record SignRequest(@Schema(example = "amount=10000") String text) {
     }
 
     public record CipherRequest(@Schema(description = "/aes/encrypt 결과") String cipherText) {
